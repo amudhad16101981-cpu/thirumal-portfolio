@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thirumal | Portfolio</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #f8f8ff, #eaeaff);
+      color: #222;
+    }
+
+    /* ===== LOGIN PAGE ===== */
+    #login-page {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, violet, blue);
+      color: white;
+      flex-direction: column;
+      text-align: center;
+      animation: fadeIn 2s ease-in-out;
+    }
+    #login-box {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 30px rgba(0,0,0,0.4);
+      animation: slideUp 1.2s ease-in-out;
+    }
+    #login-box input {
+      width: 250px;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+    }
+    #login-box button {
+      padding: 12px 25px;
+      font-size: 16px;
+      background: white;
+      color: blue;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #login-box button:hover {
+      background: violet;
+      color: white;
+      box-shadow: 0 0 15px white;
+    }
+    #error { color: yellow; margin-top: 10px; }
+
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    @keyframes slideUp { from {transform:translateY(50px);opacity:0;} to {transform:translateY(0);opacity:1;} }
+
+    /* ===== HEADER ===== */
+    #portfolio-page { display: none; }
+    header {
+      background: linear-gradient(45deg, violet, blue);
+      color: white;
+      padding: 60px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      text-align: center;
+    }
+    .profile-pic img {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 3px solid white;
+      animation: glow 3s infinite alternate;
+    }
+    @keyframes glow {
+      from { box-shadow: 0 0 15px violet, 0 0 30px blue; }
+      to { box-shadow: 0 0 30px blue, 0 0 50px violet; }
+    }
+    .header-text h1 {
+      font-size: 2.8rem;
+      margin: 10px 0;
+      animation: typing 4s steps(30, end) forwards, blink 0.8s infinite;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 3px solid white;
+      width: 0;
+    }
+    @keyframes typing { from { width: 0; } to { width: 100%; } }
+    @keyframes blink { 50% { border-color: transparent; } }
+    nav { margin-top: 20px; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    nav a:hover { border-bottom: 2px solid white; }
+
+    /* ===== CARDS ===== */
+    .card {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 40px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+      transition: transform 0.6s ease, opacity 0.6s ease;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .card h2 {
+      text-align: center;
+      color: #4a00e0;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .card h2::after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 4px;
+      margin: 8px auto 0;
+      border-radius: 2px;
+      background: linear-gradient(90deg, violet, blue);
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    ul li {
+      background: #ececff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+    ul li:hover {
+      background: #4a00e0;
+      color: white;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px violet, 0 0 25px blue;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .gallery a img {
+      width: 100%;
+      border-radius: 12px;
+      transition: 0.3s;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    .gallery a img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px violet, 0 0 30px blue;
+    }
+
+    /* Contact Links */
+    .contact-links a {
+      display: block;
+      margin: 12px auto;
+      padding: 14px;
+      width: 280px;
+      border-radius: 8px;
+      background: #fff;
+      color: #4a00e0;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .contact-links a:hover {
+      background: #4a00e0;
+      color: white;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px violet, 0 0 25px blue;
+    }
+
+    /* Resume Button */
+    .resume-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 15px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      background: linear-gradient(45deg, violet, blue);
+      border-radius: 10px;
+      text-decoration: none;
+      width: 250px;
+      text-align: center;
+      transition: 0.3s;
+    }
+    .resume-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px violet, 0 0 30px blue;
+    }
+
+    footer {
+      background: linear-gradient(45deg, violet, blue);
+      color: white;
+      padding: 20px;
+      margin-top: 60px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== LOGIN PAGE ===== -->
+  <section id="login-page">
+    <h1>🔐 Welcome to Thirumal's Portfolio</h1>
+    <div id="login-box">
+      <input type="text" id="username" placeholder="Username"><br>
+      <input type="password" id="password" placeholder="Password"><br>
+      <button onclick="login()">Login</button>
+      <p id="error"></p>
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO PAGE ===== -->
+  <div id="portfolio-page">
+
+    <!-- Header -->
+    <header>
+      <div class="header-text">
+        <h1>Thirumal</h1>
+        <p>B.E. Cybersecurity Student | Beginner Web Developer</p>
+        <nav>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+          <a href="#resume">Resume</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+      <div class="profile-pic">
+        <img src="logo.jpg.jpg" alt="Thirumal Profile Picture">
+      </div>
+    </header>
+
+    <!-- About -->
+    <section id="about" class="card">
+      <h2>About Me</h2>
+      <p>Hello! I am <b>Thirumal</b>, 18 years old, studying <b>B.E. Cybersecurity</b> at Sairam College.  
+         I enjoy learning <b>C++</b>, <b>Python</b>, and <b>Web Design</b>.  
+         My goal is to become a professional cybersecurity expert and developer.</p>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="card">
+      <h2>My Skills</h2>
+      <ul>
+        <li>C++ Programming</li>
+        <li>Python</li>
+        <li>HTML & CSS</li>
+        <li>Cybersecurity Fundamentals</li>
+      </ul>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="card">
+      <h2>Education</h2>
+      <p>🎓 B.E. Cybersecurity – Sairam College (1st Year, 2025 – Present)</p>
+      <p>📘 12th Grade – 547/600 (91.1%), Year: 2024</p>
+      <p>📘 10th Grade – 442/500 (88.4%), Year: 2022</p>
+    </section>
+    <!-- Resume -->
+    <section id="resume" class="card">
+      <h2>My Resume</h2>
+      <iframe src="my resume.txt" width="100%" height="500px" style="border-radius:12px; border:none; box-shadow:0 0 15px rgba(0,0,0,0.4);"></iframe>
+      <br><br>
+      <a href="my resume.txt" download class="resume-btn"><i class="fas fa-download"></i> Download Resume</a>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="card">
+      <h2>Contact</h2>
+      <div class="contact-links">
+        <a href="mailto:amudha012345678@gmail.com"><i class="fas fa-envelope"></i> Gmail: amudha012345678@gmail.com</a>
+        <a href="tel:+919363371918"><i class="fas fa-phone"></i> Phone: 9363371918</a>
+        <a href="https://instagram.com/thirumal.17" target="_blank"><i class="fab fa-instagram"></i> Instagram: @thirumal.17</a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2025 Thirumal | Built with ❤️ Passion for Cybersecurity</p>
+    </footer>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    function login() {
+      let user = document.getElementById("username").value;
+      let pass = document.getElementById("password").value;
+      if(user === "thirumal" && pass === "170922") {
+        document.getElementById("login-page").style.display = "none";
+        document.getElementById("portfolio-page").style.display = "block";
+      } else {
+        document.getElementById("error").innerText = "❌ Invalid Username or Password!";
+      }
+    }
+
+    // Card Animation on Scroll
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    cards.forEach(card => {
+      observer.observe(card);
+    });
+  </script>
+</body>
+</html>
